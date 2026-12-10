@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+<style>
+body {
+  background: #050b18;
+  color: #00d9ff;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px 12px;
+}
+h1 {
+  margin-top: 35px;
+  letter-spacing: 5px;
+}
+.circle {
+  width: 170px;
+  height: 170px;
+  border: 3px solid #00d9ff;
+  border-radius: 50%;
+  margin: 45px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  box-shadow: 0 0 30px #00d9ff;
+}
+button {
+  background: #00d9ff;
+  color: #00101b;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  font-size: 17px;
+  margin: 10px;
+}
+#reply {
+  color: white;
+  margin: 25px auto;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<h1>J.A.R.V.I.S</h1>
+<p>PERSONAL AI ASSISTANT</p>
+
+<div class="circle">🤖</div>
+
+<h2>Hello Shivam!</h2>
+<p id="reply">JARVIS is ready. Press the button.</p>
+
+<button onclick="listen()">🎤 Talk to JARVIS</button>
+
+<script>
+function speak(text) {
+  let voice = new SpeechSynthesisUtterance(text);
+  voice.lang = "hi-IN";
+  speechSynthesis.speak(voice);
+}
+
+function listen() {
+  const Speech = window.SpeechRecognition ||
+                 window.webkitSpeechRecognition;
+
+  if (!Speech) {
+    document.getElementById("reply").innerText =
+      "Please use Google Chrome.";
+    return;
+  }
+
+  let recognition = new Speech();
+  recognition.lang = "hi-IN";
+
+  recognition.onresult = function(event) {
+    let command = event.results[0][0].transcript;
+    let answer = "Hello Shivam! Main aapka JARVIS hoon.";
+
+    if (command.toLowerCase().includes("hello")) {
+      answer = "Hello Shivam! How can I help you?";
+    }
+
+    if (command.toLowerCase().includes("नाम")) {
+      answer = "Mera naam JARVIS hai.";
+    }
+
+    document.getElementById("reply").innerText =
+      "You: " + command + "\nJARVIS: " + answer;
+
+    speak(answer);
+  };
+
+  recognition.start();
+}
+</script>
+
+</body>
+  </html>
+  
